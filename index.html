@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Princess 🌹</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Dancing+Script:wght@500;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF1EA;
+    --wine:#6B1E2F;
+    --wine-deep:#3E1220;
+    --blush:#F1CDC9;
+    --gold:#C8A24A;
+    --ink:#3A1620;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Cormorant Garamond', serif;
+    overflow-x:hidden;
+  }
+  .petals{position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden;}
+  .petal{position:absolute; top:-5%; font-size:18px; opacity:.8; animation:fall linear infinite;}
+  @keyframes fall{
+    0%{transform:translateY(-10vh) translateX(0) rotate(0deg); opacity:0;}
+    10%{opacity:.9;}
+    100%{transform:translateY(110vh) translateX(40px) rotate(340deg); opacity:0;}
+  }
+
+  /* HERO */
+  .hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; position:relative;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(200,162,74,0.12), transparent 60%),
+      linear-gradient(180deg, var(--wine-deep) 0%, var(--wine) 55%, #7d2538 100%);
+    color:var(--cream);
+    padding:40px 20px;
+  }
+  .eyebrow{
+    font-family:'Cinzel', serif;
+    letter-spacing:6px;
+    font-size:13px;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:18px;
+    opacity:0;
+    animation:rise 1.2s ease forwards .2s;
+  }
+  .her-name{
+    font-family:'Dancing Script', cursive;
+    font-weight:700;
+    font-size:clamp(56px,13vw,128px);
+    line-height:1;
+    background:linear-gradient(180deg,#fff7ea, var(--gold) 70%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    opacity:0;
+    animation:rise 1.3s ease forwards .5s;
+    filter:drop-shadow(0 2px 18px rgba(200,162,74,.35));
+  }
+  .hero-sub{
+    margin-top:22px;
+    font-size:clamp(17px,2.4vw,22px);
+    font-style:italic;
+    max-width:520px;
+    color:#f3e3d9;
+    opacity:0;
+    animation:rise 1.2s ease forwards .9s;
+  }
+  @keyframes rise{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
+
+  .scroll-cue{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+    font-family:'Cinzel',serif; font-size:11px; letter-spacing:3px; color:var(--gold);
+    opacity:.85; animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,8px);}}
+
+  section{ padding:90px 20px; max-width:880px; margin:0 auto; position:relative;}
+  .section-title{
+    font-family:'Dancing Script', cursive;
+    font-size:clamp(38px,6vw,56px);
+    color:var(--wine);
+    text-align:center;
+    margin-bottom:8px;
+  }
+  .section-rule{
+    width:70px; height:1px; background:var(--gold); margin:0 auto 50px;
+    position:relative;
+  }
+  .section-rule::after{
+    content:"♥"; position:absolute; top:-9px; left:50%; transform:translateX(-50%);
+    color:var(--gold); font-size:14px; background:var(--cream); padding:0 10px;
+  }
+
+  /* COUNTDOWN */
+  .countdown-wrap{ text-align:center; }
+  .countdown{
+    display:flex; gap:18px; justify-content:center; flex-wrap:wrap; margin-top:10px;
+  }
+  .cd-box{
+    background:#fff; border:1px solid rgba(107,30,47,.15);
+    border-radius:14px; padding:22px 20px; min-width:88px;
+    box-shadow:0 14px 30px -16px rgba(107,30,47,.35);
+  }
+  .cd-num{ font-family:'Cinzel',serif; font-size:clamp(28px,5vw,40px); color:var(--wine); font-weight:600;}
+  .cd-label{ font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-top:6px;}
+  .cd-message{
+    margin-top:34px; font-size:22px; font-style:italic; color:var(--wine-deep);
+    font-family:'Dancing Script', cursive; font-size:30px;
+  }
+
+  /* GALLERY */
+  .gallery{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:26px;
+  }
+  .frame{
+    background:#fff; padding:14px 14px 38px; border-radius:4px;
+    box-shadow:0 18px 34px -18px rgba(58,22,32,.45);
+    transform:rotate(var(--r));
+    transition:transform .35s ease, box-shadow .35s ease;
+    position:relative;
+  }
+  .frame:nth-child(1){--r:-4deg;}
+  .frame:nth-child(2){--r:3deg;}
+  .frame:nth-child(3){--r:-2deg;}
+  .frame:nth-child(4){--r:4deg;}
+  .frame:hover{ transform:rotate(0deg) translateY(-8px) scale(1.03); box-shadow:0 26px 40px -16px rgba(58,22,32,.5); z-index:2;}
+  .frame img{
+    width:100%; aspect-ratio:3/4; object-fit:cover; display:block;
+    filter:saturate(.92) sepia(.12) contrast(1.02);
+  }
+  .frame-cap{
+    position:absolute; bottom:10px; left:0; right:0; text-align:center;
+    font-family:'Dancing Script', cursive; color:var(--wine); font-size:18px;
+  }
+
+  /* LETTER */
+  .letter{
+    background:#fff;
+    border:1px solid rgba(107,30,47,.12);
+    border-radius:6px;
+    padding:54px clamp(24px,6vw,64px);
+    box-shadow:0 24px 50px -24px rgba(58,22,32,.4);
+    position:relative;
+  }
+  .letter::before{
+    content:"❝"; position:absolute; top:18px; left:24px; font-size:50px;
+    color:var(--blush); font-family:Georgia, serif;
+  }
+  .letter p{
+    font-size:clamp(18px,2.4vw,21px); line-height:1.9; color:var(--ink);
+    margin-bottom:18px;
+  }
+  .letter .sign{
+    text-align:right; font-family:'Dancing Script', cursive; font-size:30px; color:var(--wine);
+    margin-top:10px;
+  }
+
+  /* SHAYARI */
+  .shayari-card{
+    background:linear-gradient(180deg, var(--wine-deep), var(--wine));
+    color:var(--cream); border-radius:10px; padding:42px 30px; text-align:center;
+    margin-bottom:24px; box-shadow:0 20px 40px -22px rgba(0,0,0,.5);
+  }
+  .shayari-card p{
+    font-family:'Dancing Script', cursive; font-size:clamp(24px,3.4vw,30px); line-height:1.7;
+    color:#fdeede;
+  }
+  .shayari-card .tag{ margin-top:14px; font-family:'Cinzel',serif; font-size:11px; letter-spacing:3px; color:var(--gold); text-transform:uppercase;}
+
+  /* MUSIC */
+  .music-bar{
+    position:fixed; bottom:18px; right:18px; z-index:50;
+    background:var(--wine); color:var(--cream);
+    border-radius:40px; padding:10px 18px;
+    display:flex; align-items:center; gap:10px;
+    font-family:'Cinzel',serif; font-size:12px; letter-spacing:1px;
+    box-shadow:0 10px 26px -8px rgba(0,0,0,.5);
+    cursor:pointer; border:1px solid rgba(200,162,74,.5);
+    user-select:none;
+  }
+  .music-bar .dot{ width:8px;height:8px;border-radius:50%; background:var(--gold);}
+  .music-bar.playing .dot{ animation:pulse 1s infinite; }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+  footer{
+    text-align:center; padding:50px 20px 60px; color:var(--wine);
+    font-family:'Dancing Script', cursive; font-size:20px;
+  }
+
+  @media (max-width:480px){
+    section{padding:70px 16px;}
+    .cd-box{padding:16px 14px; min-width:72px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow">Happy Birthday</div>
+  <div class="her-name">Princess</div>
+  <p class="hero-sub">Every year I get to celebrate you feels like the best one yet — here's a little corner of the internet made just for you.</p>
+  <div class="scroll-cue">SCROLL ↓</div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown">
+  <div class="section-title">The Big Day</div>
+  <div class="section-rule"></div>
+  <div class="countdown-wrap">
+    <div class="countdown" id="countdown-boxes">
+      <div class="cd-box"><div class="cd-num" id="cd-days">00</div><div class="cd-label">Days</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">Hours</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-mins">00</div><div class="cd-label">Mins</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">Secs</div></div>
+    </div>
+    <div class="cd-message" id="cd-message">until June 21st arrives ✨</div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-title">Us, In Frames</div>
+  <div class="section-rule"></div>
+  <div class="gallery">
+    <div class="frame"><img src="images/photo1.jpg" alt="Memory one"><div class="frame-cap">red saree day</div></div>
+    <div class="frame"><img src="images/photo2.jpg" alt="Memory two"><div class="frame-cap">that smile</div></div>
+    <div class="frame"><img src="images/photo3.jpg" alt="Memory three"><div class="frame-cap">my favourite</div></div>
+    <div class="frame"><img src="images/photo4.jpg" alt="Memory four"><div class="frame-cap">just you</div></div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+  <div class="section-title">A Little Letter</div>
+  <div class="section-rule"></div>
+  <div class="letter">
+    <p>My gelhi,</p>
+    <p>Happy birthday to the girl who turned an ordinary life into something worth smiling about. Every little thing you do — the way you laugh too loud, the way you worry about the smallest things, the way you make everyone around you feel safe — I notice all of it, and I love all of it.</p>
+    <p>This year, I just want you to know how proud I am of you. Of who you are, of who you're becoming, and of every quiet, beautiful piece of you that you don't always see. You deserve a birthday as soft and special as you make everyone else's days.</p>
+    <p>So today, be loud, be loved, eat too much cake, and know that no matter where life takes us, you are my favourite person to celebrate.</p>
+    <div class="sign">— always yours</div>
+  </div>
+</section>
+
+<!-- SHAYARI -->
+<section id="shayari">
+  <div class="section-title">Do Lafzon Mein</div>
+  <div class="section-rule"></div>
+  <div class="shayari-card">
+    <p>"Tum jis din paida hui, us din duaayein bhi muskura di hongi,<br>kyunki ek pari zameen pe utar aayi thi."</p>
+    <div class="tag">for my princess</div>
+  </div>
+  <div class="shayari-card">
+    <p>"Har khushi tumse shuru, har sukoon tum pe khatam,<br>tum mil gayi toh jaise zindagi ne maazi muaaf kar di."</p>
+    <div class="tag">shiddat se</div>
+  </div>
+</section>
+
+<footer>made with all my heart, for my princess 🤍</footer>
+
+<!-- MUSIC -->
+<div class="music-bar" id="musicBar"><span class="dot"></span><span id="musicLabel">Play "Shiddat"</span></div>
+<div id="ytPlayer" style="position:fixed; width:0; height:0; overflow:hidden;"></div>
+
+<script>
+  // floating petals
+  const petalContainer = document.getElementById('petals');
+  const symbols = ['🌸','❀','✿'];
+  for(let i=0;i<18;i++){
+    const p = document.createElement('div');
+    p.className='petal';
+    p.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    p.style.left = Math.random()*100+'vw';
+    p.style.animationDuration = (8+Math.random()*8)+'s';
+    p.style.animationDelay = (Math.random()*10)+'s';
+    p.style.fontSize = (12+Math.random()*10)+'px';
+    petalContainer.appendChild(p);
+  }
+
+  // countdown to June 21 (next occurrence)
+  function getNextBirthday(){
+    const now = new Date();
+    let year = now.getFullYear();
+    let target = new Date(year, 5, 21, 0,0,0); // month is 0-indexed: 5 = June
+    if(now > target){
+      target = new Date(year+1, 5, 21, 0,0,0);
+    }
+    return target;
+  }
+  function updateCountdown(){
+    const now = new Date();
+    const target = getNextBirthday();
+    const diff = target - now;
+    if(diff <= 0){
+      document.getElementById('cd-message').textContent = "It's her birthday today! 🎉";
+      document.getElementById('countdown-boxes').style.display='none';
+      return;
+    }
+    const days = Math.floor(diff/(1000*60*60*24));
+    const hours = Math.floor((diff/(1000*60*60))%24);
+    const mins = Math.floor((diff/(1000*60))%60);
+    const secs = Math.floor((diff/1000)%60);
+    document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // YouTube background music (Shiddat title track)
+  let player, isPlaying = false, ytReady = false;
+  function onYouTubeIframeAPIReady(){
+    player = new YT.Player('ytPlayer', {
+      height:'0', width:'0', videoId:'4POvT6O0ygE',
+      playerVars:{ autoplay:0, controls:0 },
+      events:{ onReady:()=>{ ytReady = true; } }
+    });
+  }
+  const tag = document.createElement('script');
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+
+  const bar = document.getElementById('musicBar');
+  const label = document.getElementById('musicLabel');
+  bar.addEventListener('click', ()=>{
+    if(!ytReady) return;
+    if(isPlaying){
+      player.pauseVideo();
+      label.textContent = 'Play "Shiddat"';
+      bar.classList.remove('playing');
+    } else {
+      player.playVideo();
+      label.textContent = 'Playing "Shiddat"';
+      bar.classList.add('playing');
+    }
+    isPlaying = !isPlaying;
+  });
+</script>
+</body>
+</html>
